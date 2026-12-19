@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="เกมหลบให้รอด เล่นฟรีบนมือถือ">
+<title>หลบให้รอด! — เกมออนไลน์ฟรี</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#101827;color:#f8fafc;text-align:center}
+main{max-width:620px;margin:auto;padding:18px 14px 36px}
+h1{margin:8px 0;font-size:clamp(28px,8vw,42px)}p{color:#cbd5e1}
+.panel{background:#1e293b;border:1px solid #334155;border-radius:18px;padding:14px;margin:14px 0}
+canvas{display:block;width:100%;max-width:520px;height:auto;margin:auto;background:linear-gradient(#0f2742,#132238);border:2px solid #475569;border-radius:14px;touch-action:none}
+button{border:0;border-radius:12px;padding:13px 20px;background:#22c55e;color:#052e16;font-weight:800;font-size:17px;margin:5px}
+button.secondary{background:#334155;color:white}
+.ad{min-height:90px;border:1px dashed #64748b;border-radius:12px;display:grid;place-items:center;color:#94a3b8;font-size:13px;padding:12px}
+small{color:#94a3b8}
+</style>
+</head>
+<body><main>
+<h1>🛡️ หลบให้รอด!</h1>
+<p>เกมฟรีบนมือถือ • หลบสิ่งกีดขวางให้นานที่สุด</p>
+<div class="panel"><div style="display:flex;justify-content:space-around;font-weight:700"><span>คะแนน: <b id="score">0</b></span><span>สถิติสูงสุด: <b id="best">0</b></span></div>
+<canvas id="game" width="480" height="560" aria-label="เกมหลบสิ่งกีดขวาง"></canvas>
+<div><button id="start">เริ่มเล่น</button><button id="left" class="secondary">◀ ซ้าย</button><button id="right" class="secondary">ขวา ▶</button></div>
+<small>แตะด้านซ้ายหรือขวาของเกมเพื่อเคลื่อนที่</small></div>
+<div class="panel"><h2>📢 พื้นที่โฆษณา</h2><div class="ad">พื้นที่สำหรับโฆษณา — จะแสดงเมื่อสมัครและได้รับอนุมัติจากเครือข่ายโฆษณา</div></div>
+<div class="panel"><h2>เกี่ยวกับเว็บไซต์</h2><p>เกมนี้เล่นฟรี ไม่มีการเก็บข้อมูลส่วนตัว และยังไม่มีระบบโฆษณาจนกว่าจะได้รับอนุมัติจากผู้ให้บริการ</p><small>ติดต่อผู้ดูแล: ใส่อีเมลของคุณก่อนเผยแพร่</small></div>
+</main>
+<script>
+const c=document.getElementById('game'),ctx=c.getContext('2d'),scoreEl=document.getElementById('score'),bestEl=document.getElementById('best');
+let player={x:220,y:485,w:42,h:42},blocks=[],score=0,best=Number(localStorage.getItem('dodgeBest')||0),running=false,frame=0,raf=0,dir=0;
+bestEl.textContent=best;
+function draw(){
+ ctx.clearRect(0,0,c.width,c.height);
+ ctx.fillStyle='#1e3a5f';for(let y=0;y<c.height;y+=40)ctx.fillRect(0,y,c.width,1);
+ ctx.fillStyle='#38bdf8';ctx.fillRect(player.x,player.y,player.w,player.h);
+ ctx.fillStyle='#e0f2fe';ctx.font='25px sans-serif';ctx.fillText('🙂',player.x+6,player.y+31);
+ ctx.fillStyle='#fb7185';blocks.forEach(b=>{ctx.fillRect(b.x,b.y,b.w,b.h);ctx.fillText('☄️',b.x+3,b.y+25)});
+}
+function end(){running=false;cancelAnimationFrame(raf);if(score>best){best=score;localStorage.setItem('dodgeBest',best);bestEl.textContent=best}draw();ctx.fillStyle='rgba(2,6,23,.78)';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='white';ctx.textAlign='center';ctx.font='bold 34px sans-serif';ctx.fillText('จบเกม!',240,255);ctx.font='20px sans-serif';ctx.fillText('คะแนน '+score,240,292);ctx.textAlign='start';}
+function loop(){if(!running)return;frame++;if(dir)player.x+=dir*6;player.x=Math.max(0,Math.min(c.width-player.w,player.x));
+ if(frame%34===0)blocks.push({x:Math.random()*(c.width-34),y:-40,w:34,h:34,s:3+Math.min(score/100,5)});
+ blocks.forEach(b=>b.y+=b.s);blocks=blocks.filter(b=>b.y<c.height+40);
+ for(const b of blocks)if(player.x<b.x+b.w&&player.x+player.w>b.x&&player.y<b.y+b.h&&player.y+player.h>b.y){end();return}
+ if(frame%6===0){score++;scoreEl.textContent=score}draw();raf=requestAnimationFrame(loop)}
+function start(){cancelAnimationFrame(raf);player.x=220;blocks=[];score=0;frame=0;scoreEl.textContent=0;running=true;loop()}
+document.getElementById('start').onclick=start;
+document.getElementById('left').onpointerdown=()=>dir=-1;document.getElementById('right').onpointerdown=()=>dir=1;
+['left','right'].forEach(id=>document.getElementById(id).onpointerup=()=>dir=0);
+c.addEventListener('pointerdown',e=>{const r=c.getBoundingClientRect();dir=(e.clientX-r.left<r.width/2)?-1:1});
+c.addEventListener('pointerup',()=>dir=0);c.addEventListener('pointercancel',()=>dir=0);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')dir=-1;if(e.key==='ArrowRight'||e.key==='d')dir=1;if(e.key===' '&&!running)start()});
+document.addEventListener('keyup',e=>{if(['ArrowLeft','ArrowRight','a','d'].includes(e.key))dir=0});
+draw();
+</script></body></html>
