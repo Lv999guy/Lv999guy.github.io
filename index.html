@@ -3,87 +3,169 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="เกมหลบให้รอด เล่นฟรีบนมือถือ">
-<title>หลบให้รอด! — เกมออนไลน์ฟรี</title>
+<meta name="description" content="Doge Game — เกมหลบให้รอด เล่นฟรีบนมือถือ">
+<title>Doge Game v.1.0</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,sans-serif}
-*{box-sizing:border-box}body{margin:0;background:#101827;color:#f8fafc;text-align:center}
-main{max-width:620px;margin:auto;padding:18px 14px 36px}
+*{box-sizing:border-box}body{margin:0;background:#0b1220;color:#f8fafc;text-align:center}
+main{max-width:680px;margin:auto;padding:18px 14px 36px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h1{margin:8px 0;font-size:clamp(28px,8vw,42px)}p{color:#cbd5e1}
+h1{margin:8px 0;font-size:clamp(27px,7vw,42px)}h2{margin:8px 0 12px}p{color:#cbd5e1;line-height:1.55}
 .lang-wrap{display:flex;align-items:center;gap:8px;color:#cbd5e1;font-size:14px}
-select{background:#334155;color:white;border:1px solid #64748b;border-radius:10px;padding:10px;font-size:15px;max-width:190px}
-.panel{background:#1e293b;border:1px solid #334155;border-radius:18px;padding:14px;margin:14px 0}
-canvas{display:block;width:100%;max-width:520px;height:auto;margin:auto;background:linear-gradient(#0f2742,#132238);border:2px solid #475569;border-radius:14px;touch-action:none}
-button{border:0;border-radius:12px;padding:13px 20px;background:#22c55e;color:#052e16;font-weight:800;font-size:17px;margin:5px}
+select{background:#243248;color:white;border:1px solid #64748b;border-radius:10px;padding:10px;font-size:15px;max-width:190px}
+.panel{background:#172438;border:1px solid #33465f;border-radius:18px;padding:16px;margin:14px 0}
+.home-hero{padding:30px 18px;background:radial-gradient(circle at 50% 0,#1d5574 0,#172438 54%,#121d30 100%);border:1px solid #3a6079;border-radius:22px;margin-top:18px}
+.logo{font-size:64px;line-height:1.2}.version{display:inline-block;color:#86efac;background:#123a32;border:1px solid #237a57;border-radius:20px;padding:4px 11px;font-size:12px;font-weight:800;letter-spacing:.5px}
+button{border:0;border-radius:12px;padding:13px 20px;background:#22c55e;color:#052e16;font-weight:800;font-size:17px;margin:5px;cursor:pointer}
 button.secondary{background:#334155;color:white}
+button.outline{background:transparent;border:1px solid #64748b;color:#e2e8f0}
+.play{width:min(100%,320px);font-size:20px;padding:16px;margin-top:16px;box-shadow:0 7px 0 #15803d}
 .ad{min-height:90px;border:1px dashed #64748b;border-radius:12px;display:grid;place-items:center;color:#94a3b8;font-size:13px;padding:12px}
+canvas{display:block;width:100%;max-width:520px;height:auto;margin:12px auto;background:linear-gradient(#0f2742,#132238);border:2px solid #475569;border-radius:14px;touch-action:none}
+.stats{display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap;font-weight:700}
+.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.feature{background:#0e1b2e;border:1px solid #34475f;border-radius:13px;padding:13px;color:#dbeafe}
+.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:left}
+.game-card{background:#0e1b2e;border:1px solid #34475f;border-radius:15px;padding:14px;min-width:0}
+.game-icon{font-size:32px}.game-card h3{margin:7px 0 4px;font-size:17px}.game-card p{font-size:13px;margin:4px 0 10px}.game-card button{font-size:14px;padding:10px 12px;margin:4px 0 0}.coming{display:inline-block;background:#334155;color:#cbd5e1;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700}
+@media(max-width:380px){.game-grid{grid-template-columns:1fr}}
 small{color:#94a3b8}
-@media(max-width:380px){button{padding:12px 13px;font-size:15px}.lang-wrap{width:100%;justify-content:flex-end}}
+.hidden{display:none!important}
+@media(max-width:380px){button{padding:12px 13px;font-size:15px}.lang-wrap{width:100%;justify-content:flex-end}.feature-grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body><main>
 <header>
-<h1 id="gameTitle">🛡️ หลบให้รอด! <small style="font-size:12px;color:#22c55e;">v.1.0</small></h1>
+<h1 id="brand">🐶 DOGE GAME <span class="version">v.1.0</span></h1>
 <label class="lang-wrap"><span id="languageLabel">ภาษา</span>
 <select id="language" aria-label="Select language">
 <option value="th">ไทย</option><option value="en">English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option>
 </select></label>
 </header>
-<p id="tagline">เกมฟรีบนมือถือ • หลบสิ่งกีดขวางให้นานที่สุด</p>
+
+<section id="homePage">
+<div class="home-hero">
+<div class="logo">🛡️</div>
+<h1 id="homeTitle">หลบให้รอด!</h1>
+<span class="version">GAME VERSION v.1.0</span>
+<p id="homeTagline">ท้าทายตัวเอง หลบสิ่งกีดขวางให้นานที่สุด!</p>
+<button class="play" id="playNow">▶ PLAY NOW</button>
+<div><button class="outline" id="howButton">วิธีเล่น</button></div>
+<div class="feature-grid">
+<div class="feature">📱<br><b id="feature1">เล่นบนมือถือ</b></div>
+<div class="feature">🌍<br><b id="feature2">รองรับ 5 ภาษา</b></div>
+</div>
+</div>
+<div class="panel" id="gameLibrary">
+<h2 id="gamesTitle">🎮 เกมทั้งหมด</h2>
+<p id="gamesIntro">เลือกเกมที่ต้องการเล่น หรือกลับมาเช็กเกมใหม่ในอนาคต</p>
+<div class="game-grid">
+ <article class="game-card">
+  <div class="game-icon">🛡️</div><h3 id="dodgeTitle">หลบให้รอด!</h3>
+  <p id="dodgeDesc">หลบสิ่งกีดขวางและทำคะแนนให้สูงที่สุด</p>
+  <button id="dodgePlay">▶ เล่นเกม</button>
+ </article>
+ <article class="game-card">
+  <div class="game-icon">🧩</div><h3 id="puzzleTitle">เกมจับคู่</h3>
+  <p id="puzzleDesc">ฝึกความจำด้วยเกมจับคู่ภาพ</p>
+  <span class="coming" id="puzzleStatus">เร็ว ๆ นี้</span>
+ </article>
+ <article class="game-card">
+  <div class="game-icon">🏃</div><h3 id="runnerTitle">เกมวิ่งผจญภัย</h3>
+  <p id="runnerDesc">วิ่งเก็บเหรียญและหลบอุปสรรค</p>
+  <span class="coming" id="runnerStatus">เร็ว ๆ นี้</span>
+ </article>
+ <article class="game-card">
+  <div class="game-icon">🎯</div><h3 id="targetTitle">เกมเล็งเป้า</h3>
+  <p id="targetDesc">ทดสอบความแม่นยำและปฏิกิริยา</p>
+  <span class="coming" id="targetStatus">เร็ว ๆ นี้</span>
+ </article>
+</div>
+</div>
+<div class="panel"><h2 id="homeAdTitle">📢 พื้นที่โฆษณา</h2><div class="ad" id="homeAdText">พื้นที่โฆษณา — จะแสดงเมื่อได้รับอนุมัติจากเครือข่ายโฆษณา</div></div>
+<div class="panel"><h2 id="howTitle">วิธีเล่น</h2><p id="howText">กด PLAY NOW เพื่อเริ่มเกม ใช้ปุ่มซ้ายและขวา หรือแตะด้านซ้ายและขวาของสนามเพื่อหลบสิ่งกีดขวาง เก็บคะแนนให้ได้มากที่สุด!</p></div>
+</section>
+
+<section id="gamePage" class="hidden">
 <div class="panel">
-<div style="display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap;font-weight:700">
+<button class="secondary" id="homeButton">⌂ Home</button>
+<div class="stats">
 <span><span id="scoreLabel">คะแนน</span>: <b id="score">0</b></span>
 <span><span id="bestLabel">สถิติสูงสุด</span>: <b id="best">0</b></span>
 </div>
-<canvas id="game" width="480" height="560" aria-label="เกมหลบสิ่งกีดขวาง"></canvas>
+<canvas id="game" width="480" height="560" aria-label="Dodge game"></canvas>
 <div><button id="start">เริ่มเล่น</button><button id="left" class="secondary">◀ ซ้าย</button><button id="right" class="secondary">ขวา ▶</button></div>
 <small id="hint">แตะด้านซ้ายหรือขวาของเกมเพื่อเคลื่อนที่</small>
 </div>
-<div class="panel"><h2 id="adTitle">📢 พื้นที่โฆษณา</h2><div class="ad" id="adText">พื้นที่สำหรับโฆษณา — จะแสดงเมื่อสมัครและได้รับอนุมัติจากเครือข่ายโฆษณา</div></div>
-<div class="panel"><h2 id="aboutTitle">เกี่ยวกับเว็บไซต์</h2><p id="aboutText">เกมนี้เล่นฟรี ไม่มีการเก็บข้อมูลส่วนตัว และยังไม่มีระบบโฆษณาจนกว่าจะได้รับอนุมัติจากผู้ให้บริการ</p><small id="contactText">ติดต่อผู้ดูแล: ใส่อีเมลของคุณก่อนเผยแพร่</small></div>
+<div class="panel"><h2 id="gameAdTitle">📢 พื้นที่โฆษณา</h2><div class="ad" id="gameAdText">พื้นที่โฆษณา — จะแสดงเมื่อได้รับอนุมัติจากเครือข่ายโฆษณา</div></div>
+</section>
+<footer><small id="footerText">Doge Game v.1.0 • เล่นฟรี</small></footer>
 </main>
 <script>
 const translations={
- th:{title:'🛡️ หลบให้รอด!',tagline:'เกมฟรีบนมือถือ • หลบสิ่งกีดขวางให้นานที่สุด',language:'ภาษา',score:'คะแนน',best:'สถิติสูงสุด',start:'เริ่มเล่น',left:'◀ ซ้าย',right:'ขวา ▶',hint:'แตะด้านซ้ายหรือขวาของเกมเพื่อเคลื่อนที่',adTitle:'📢 พื้นที่โฆษณา',adText:'พื้นที่สำหรับโฆษณา — จะแสดงเมื่อสมัครและได้รับอนุมัติจากเครือข่ายโฆษณา',aboutTitle:'เกี่ยวกับเว็บไซต์',aboutText:'เกมนี้เล่นฟรี ไม่มีการเก็บข้อมูลส่วนตัว และยังไม่มีระบบโฆษณาจนกว่าจะได้รับอนุมัติจากผู้ให้บริการ',contact:'ติดต่อผู้ดูแล: ใส่อีเมลของคุณก่อนเผยแพร่',over:'จบเกม!',finalScore:'คะแนน'},
- en:{title:'🛡️ Dodge to Survive!',tagline:'Free mobile game • Dodge obstacles for as long as you can',language:'Language',score:'Score',best:'Best',start:'Play',left:'◀ Left',right:'Right ▶',hint:'Tap the left or right side of the game to move',adTitle:'📢 Advertisement',adText:'Ad space — ads will appear after your site is approved by an ad network.',aboutTitle:'About this website',aboutText:'This game is free to play. We do not collect personal information. Ads are not active until approved by an ad provider.',contact:'Contact the site owner: add your email before publishing',over:'Game over!',finalScore:'Score'},
- zh:{title:'🛡️ 躲避挑战！',tagline:'免费手机游戏 • 尽可能长时间躲避障碍物',language:'语言',score:'分数',best:'最高分',start:'开始游戏',left:'◀ 左',right:'右 ▶',hint:'点击游戏左侧或右侧来移动',adTitle:'📢 广告区域',adText:'广告区域 — 网站获得广告平台批准后才会显示广告。',aboutTitle:'关于网站',aboutText:'本游戏免费游玩。我们不会收集个人信息。获得广告平台批准后才会启用广告。',contact:'联系网站管理员：发布前请填写电子邮箱',over:'游戏结束！',finalScore:'分数'},
- ja:{title:'🛡️ よけて生き残れ！',tagline:'無料スマホゲーム • 障害物をできるだけ長くよけよう',language:'言語',score:'スコア',best:'最高記録',start:'スタート',left:'◀ 左',right:'右 ▶',hint:'画面の左側または右側をタップして移動',adTitle:'📢 広告スペース',adText:'広告スペース — 広告ネットワークの審査に承認された後に広告が表示されます。',aboutTitle:'このサイトについて',aboutText:'このゲームは無料です。個人情報は収集しません。広告は広告事業者の承認後に有効になります。',contact:'お問い合わせ：公開前にメールアドレスを入力してください',over:'ゲームオーバー！',finalScore:'スコア'},
- ko:{title:'🛡️ 살아남기!',tagline:'무료 모바일 게임 • 장애물을 최대한 오래 피하세요',language:'언어',score:'점수',best:'최고 기록',start:'게임 시작',left:'◀ 왼쪽',right:'오른쪽 ▶',hint:'게임 화면의 왼쪽 또는 오른쪽을 터치해 이동하세요',adTitle:'📢 광고 영역',adText:'광고 영역 — 광고 네트워크의 승인을 받은 후 광고가 표시됩니다.',aboutTitle:'웹사이트 소개',aboutText:'이 게임은 무료입니다. 개인 정보를 수집하지 않습니다. 광고는 광고 제공업체의 승인을 받은 후 활성화됩니다.',contact:'운영자 연락처: 게시하기 전에 이메일 주소를 입력하세요',over:'게임 종료!',finalScore:'점수'}
+th:{language:'ภาษา',home:'⌂ Home',homeTitle:'หลบให้รอด!',tagline:'ท้าทายตัวเอง หลบสิ่งกีดขวางให้นานที่สุด!',play:'▶ PLAY NOW',how:'วิธีเล่น',feature1:'เล่นบนมือถือ',feature2:'รองรับ 5 ภาษา',howTitle:'วิธีเล่น',howText:'กด PLAY NOW เพื่อเริ่มเกม ใช้ปุ่มซ้ายและขวา หรือแตะด้านซ้ายและขวาของสนามเพื่อหลบสิ่งกีดขวาง เก็บคะแนนให้ได้มากที่สุด!',adTitle:'📢 พื้นที่โฆษณา',adText:'พื้นที่โฆษณา — จะแสดงเมื่อได้รับอนุมัติจากเครือข่ายโฆษณา',score:'คะแนน',best:'สถิติสูงสุด',start:'เริ่มเล่น',left:'◀ ซ้าย',right:'ขวา ▶',hint:'แตะด้านซ้ายหรือขวาของเกมเพื่อเคลื่อนที่',over:'จบเกม!',finalScore:'คะแนน',gamesTitle:'🎮 เกมทั้งหมด',gamesIntro:'เลือกเกมที่ต้องการเล่น หรือกลับมาเช็กเกมใหม่ในอนาคต',dodgeTitle:'หลบให้รอด!',dodgeDesc:'หลบสิ่งกีดขวางและทำคะแนนให้สูงที่สุด',dodgePlay:'▶ เล่นเกม',puzzleTitle:'เกมจับคู่',puzzleDesc:'ฝึกความจำด้วยเกมจับคู่ภาพ',runnerTitle:'เกมวิ่งผจญภัย',runnerDesc:'วิ่งเก็บเหรียญและหลบอุปสรรค',targetTitle:'เกมเล็งเป้า',targetDesc:'ทดสอบความแม่นยำและปฏิกิริยา',coming:'เร็ว ๆ นี้',footer:'Doge Game v.1.0 • เล่นฟรี'},
+en:{language:'Language',home:'⌂ Home',homeTitle:'Dodge to Survive!',tagline:'Challenge yourself. Dodge obstacles for as long as you can!',play:'▶ PLAY NOW',how:'How to Play',feature1:'Mobile Friendly',feature2:'5 Languages',howTitle:'How to Play',howText:'Press PLAY NOW to start. Use the left and right buttons, or tap either side of the game area to dodge obstacles. Get the highest score!',adTitle:'📢 Advertisement',adText:'Ad space — ads appear after approval by an ad network.',score:'Score',best:'Best',start:'Play Again',left:'◀ Left',right:'Right ▶',hint:'Tap the left or right side of the game to move',over:'Game Over!',finalScore:'Score',gamesTitle:'🎮 All Games',gamesIntro:'Choose a game or check back for new games in the future',dodgeTitle:'Dodge to Survive!',dodgeDesc:'Dodge obstacles and get the highest score',dodgePlay:'▶ Play Game',puzzleTitle:'Memory Match',puzzleDesc:'Train your memory by matching pictures',runnerTitle:'Adventure Runner',runnerDesc:'Collect coins and avoid obstacles',targetTitle:'Target Challenge',targetDesc:'Test your accuracy and reaction time',coming:'Coming Soon',footer:'Doge Game v.1.0 • Free to play'},
+zh:{language:'语言',home:'⌂ 首页',homeTitle:'躲避挑战！',tagline:'挑战自己，尽可能长时间躲避障碍物！',play:'▶ 开始游戏',how:'玩法说明',feature1:'支持手机',feature2:'支持五种语言',howTitle:'玩法说明',howText:'点击开始游戏。使用左右按钮，或点击游戏区域的左右两侧来躲避障碍物，争取获得更高分数！',adTitle:'📢 广告区域',adText:'广告区域 — 获得广告平台批准后显示。',score:'分数',best:'最高分',start:'再玩一次',left:'◀ 左',right:'右 ▶',hint:'点击游戏左侧或右侧移动',over:'游戏结束！',finalScore:'分数',gamesTitle:'🎮 全部游戏',gamesIntro:'选择游戏，或稍后回来查看新游戏',dodgeTitle:'躲避挑战！',dodgeDesc:'躲避障碍物，争取获得最高分',dodgePlay:'▶ 开始游戏',puzzleTitle:'记忆配对',puzzleDesc:'通过图片配对锻炼记忆力',runnerTitle:'冒险跑酷',runnerDesc:'收集金币并躲避障碍',targetTitle:'瞄准挑战',targetDesc:'测试准确度和反应速度',coming:'即将推出',footer:'Doge Game v.1.0 • 免费游戏'},
+ja:{language:'言語',home:'⌂ ホーム',homeTitle:'よけて生き残れ！',tagline:'障害物をできるだけ長くよけて記録に挑戦！',play:'▶ プレイ',how:'遊び方',feature1:'スマホ対応',feature2:'5言語対応',howTitle:'遊び方',howText:'プレイを押して開始。左右のボタン、またはゲーム画面の左右をタップして障害物をよけ、最高スコアを目指そう！',adTitle:'📢 広告スペース',adText:'広告スペース — 広告ネットワークの承認後に表示されます。',score:'スコア',best:'最高記録',start:'もう一度プレイ',left:'◀ 左',right:'右 ▶',hint:'画面の左右をタップして移動',over:'ゲームオーバー！',finalScore:'スコア',gamesTitle:'🎮 すべてのゲーム',gamesIntro:'ゲームを選ぶか、新しいゲームを後でチェックしてください',dodgeTitle:'よけて生き残れ！',dodgeDesc:'障害物をよけて最高スコアを目指そう',dodgePlay:'▶ プレイ',puzzleTitle:'記憶力マッチ',puzzleDesc:'絵合わせで記憶力を鍛えよう',runnerTitle:'アドベンチャーランナー',runnerDesc:'コインを集めて障害物をよけよう',targetTitle:'ターゲットチャレンジ',targetDesc:'正確さと反応速度に挑戦',coming:'近日公開',footer:'Doge Game v.1.0 • 無料ゲーム'},
+ko:{language:'언어',home:'⌂ 홈',homeTitle:'살아남기!',tagline:'장애물을 최대한 오래 피하고 기록에 도전하세요!',play:'▶ 게임 시작',how:'게임 방법',feature1:'모바일 지원',feature2:'5개 언어 지원',howTitle:'게임 방법',howText:'게임 시작을 누르세요. 좌우 버튼을 사용하거나 게임 화면의 왼쪽과 오른쪽을 터치해 장애물을 피하고 최고 점수에 도전하세요!',adTitle:'📢 광고 영역',adText:'광고 영역 — 광고 네트워크 승인 후 표시됩니다.',score:'점수',best:'최고 기록',start:'다시 하기',left:'◀ 왼쪽',right:'오른쪽 ▶',hint:'화면의 왼쪽 또는 오른쪽을 터치해 이동하세요',over:'게임 종료!',finalScore:'점수',gamesTitle:'🎮 전체 게임',gamesIntro:'게임을 선택하거나 나중에 새 게임을 확인하세요',dodgeTitle:'살아남기!',dodgeDesc:'장애물을 피하고 최고 점수에 도전하세요',dodgePlay:'▶ 게임 시작',puzzleTitle:'기억력 짝맞추기',puzzleDesc:'그림을 맞추며 기억력을 훈련하세요',runnerTitle:'어드벤처 러너',runnerDesc:'코인을 모으고 장애물을 피하세요',targetTitle:'타깃 챌린지',targetDesc:'정확도와 반응 속도를 시험하세요',coming:'출시 예정',footer:'Doge Game v.1.0 • 무료 게임'}
 };
-const c=document.getElementById('game'),ctx=c.getContext('2d'),scoreEl=document.getElementById('score'),bestEl=document.getElementById('best');
+const $=id=>document.getElementById(id);
 let lang=localStorage.getItem('dodgeLanguage')||'th';
+function tr(){return translations[lang]||translations.th}
+function applyLanguage(){
+ const x=tr();document.documentElement.lang=lang;
+ $('languageLabel').textContent=x.language;$('homeTitle').textContent=x.homeTitle;$('homeTagline').textContent=x.tagline;
+ $('playNow').textContent=x.play;$('howButton').textContent=x.how;$('feature1').textContent=x.feature1;$('feature2').textContent=x.feature2;
+ $('howTitle').textContent=x.howTitle;$('howText').textContent=x.howText;
+ $('gamesTitle').textContent=x.gamesTitle;$('gamesIntro').textContent=x.gamesIntro;
+ $('dodgeTitle').textContent=x.dodgeTitle;$('dodgeDesc').textContent=x.dodgeDesc;$('dodgePlay').textContent=x.dodgePlay;
+ $('puzzleTitle').textContent=x.puzzleTitle;$('puzzleDesc').textContent=x.puzzleDesc;$('puzzleStatus').textContent=x.coming;
+ $('runnerTitle').textContent=x.runnerTitle;$('runnerDesc').textContent=x.runnerDesc;$('runnerStatus').textContent=x.coming;
+ $('targetTitle').textContent=x.targetTitle;$('targetDesc').textContent=x.targetDesc;$('targetStatus').textContent=x.coming;
+ $('homeAdTitle').textContent=x.adTitle;$('gameAdTitle').textContent=x.adTitle;$('homeAdText').textContent=x.adText;$('gameAdText').textContent=x.adText;
+ $('homeButton').textContent=x.home;$('scoreLabel').textContent=x.score;$('bestLabel').textContent=x.best;$('start').textContent=x.start;
+ $('left').textContent=x.left;$('right').textContent=x.right;$('hint').textContent=x.hint;$('footerText').textContent=x.footer;
+ document.title='Doge Game v.1.0';
+}
+$('language').value=lang;
+$('language').addEventListener('change',e=>{lang=e.target.value;localStorage.setItem('dodgeLanguage',lang);applyLanguage()});
+function showHome(){running=false;cancelAnimationFrame(raf);dir=0;$('gamePage').classList.add('hidden');$('homePage').classList.remove('hidden');window.scrollTo(0,0)}
+function showGame(){ $('homePage').classList.add('hidden');$('gamePage').classList.remove('hidden');window.scrollTo(0,0);draw()}
+$('playNow').onclick=()=>{showGame();start()};$('dodgePlay').onclick=()=>{showGame();start()};
+$('homeButton').onclick=showHome;
+$('howButton').onclick=()=>{$('howTitle').scrollIntoView({behavior:'smooth',block:'center'})};
+
+const c=$('game'),ctx=c.getContext('2d'),scoreEl=$('score'),bestEl=$('best');
 let player={x:220,y:485,w:42,h:42},blocks=[],score=0,best=Number(localStorage.getItem('dodgeBest')||0),running=false,frame=0,raf=0,dir=0;
 bestEl.textContent=best;
-function t(){return translations[lang]}
-function applyLanguage(){
- const x=t();document.documentElement.lang=lang;
- const ids={gameTitle:'title',tagline:'tagline',languageLabel:'language',scoreLabel:'score',bestLabel:'best',start:'start',left:'left',right:'right',hint:'hint',adTitle:'adTitle',adText:'adText',aboutTitle:'aboutTitle',aboutText:'aboutText',contactText:'contact'};
- for(const [id,key] of Object.entries(ids))document.getElementById(id).textContent=x[key];
- c.setAttribute('aria-label',x.title);document.title=x.title;
-}
-document.getElementById('language').value=lang;
-document.getElementById('language').addEventListener('change',e=>{lang=e.target.value;localStorage.setItem('dodgeLanguage',lang);applyLanguage();if(!running)draw()});
 function draw(){
- ctx.clearRect(0,0,c.width,c.height);
- ctx.fillStyle='#1e3a5f';for(let y=0;y<c.height;y+=40)ctx.fillRect(0,y,c.width,1);
+ ctx.clearRect(0,0,c.width,c.height);ctx.fillStyle='#1e3a5f';
+ for(let y=0;y<c.height;y+=40)ctx.fillRect(0,y,c.width,1);
  ctx.fillStyle='#38bdf8';ctx.fillRect(player.x,player.y,player.w,player.h);
  ctx.fillStyle='#e0f2fe';ctx.font='25px sans-serif';ctx.fillText('🙂',player.x+6,player.y+31);
  ctx.fillStyle='#fb7185';blocks.forEach(b=>{ctx.fillRect(b.x,b.y,b.w,b.h);ctx.fillText('☄️',b.x+3,b.y+25)});
 }
-function end(){running=false;cancelAnimationFrame(raf);if(score>best){best=score;localStorage.setItem('dodgeBest',best);bestEl.textContent=best}draw();ctx.fillStyle='rgba(2,6,23,.78)';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='white';ctx.textAlign='center';ctx.font='bold 34px sans-serif';ctx.fillText(t().over,240,255);ctx.font='20px sans-serif';ctx.fillText(t().finalScore+' '+score,240,292);ctx.textAlign='start';}
-function loop(){if(!running)return;frame++;if(dir)player.x+=dir*6;player.x=Math.max(0,Math.min(c.width-player.w,player.x));
+function end(){
+ running=false;cancelAnimationFrame(raf);
+ if(score>best){best=score;localStorage.setItem('dodgeBest',best);bestEl.textContent=best}
+ draw();ctx.fillStyle='rgba(2,6,23,.78)';ctx.fillRect(0,0,c.width,c.height);
+ ctx.fillStyle='white';ctx.textAlign='center';ctx.font='bold 34px sans-serif';ctx.fillText(tr().over,240,255);
+ ctx.font='20px sans-serif';ctx.fillText(tr().finalScore+' '+score,240,292);ctx.textAlign='start';
+}
+function loop(){
+ if(!running)return;frame++;if(dir)player.x+=dir*6;player.x=Math.max(0,Math.min(c.width-player.w,player.x));
  if(frame%34===0)blocks.push({x:Math.random()*(c.width-34),y:-40,w:34,h:34,s:3+Math.min(score/100,5)});
  blocks.forEach(b=>b.y+=b.s);blocks=blocks.filter(b=>b.y<c.height+40);
  for(const b of blocks)if(player.x<b.x+b.w&&player.x+player.w>b.x&&player.y<b.y+b.h&&player.y+player.h>b.y){end();return}
- if(frame%6===0){score++;scoreEl.textContent=score}draw();raf=requestAnimationFrame(loop)}
+ if(frame%6===0){score++;scoreEl.textContent=score}draw();raf=requestAnimationFrame(loop);
+}
 function start(){cancelAnimationFrame(raf);player.x=220;blocks=[];score=0;frame=0;scoreEl.textContent=0;running=true;loop()}
-document.getElementById('start').onclick=start;
-document.getElementById('left').onpointerdown=()=>dir=-1;document.getElementById('right').onpointerdown=()=>dir=1;
-['left','right'].forEach(id=>document.getElementById(id).onpointerup=()=>dir=0);
+$('start').onclick=start;
+$('left').onpointerdown=()=>dir=-1;$('right').onpointerdown=()=>dir=1;
+['left','right'].forEach(id=>$(id).onpointerup=()=>dir=0);
 c.addEventListener('pointerdown',e=>{const r=c.getBoundingClientRect();dir=(e.clientX-r.left<r.width/2)?-1:1});
 c.addEventListener('pointerup',()=>dir=0);c.addEventListener('pointercancel',()=>dir=0);
-document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')dir=-1;if(e.key==='ArrowRight'||e.key==='d')dir=1;if(e.key===' '&&!running)start()});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')dir=-1;if(e.key==='ArrowRight'||e.key==='d')dir=1;if(e.key===' '&&!running&&!$('gamePage').classList.contains('hidden'))start()});
 document.addEventListener('keyup',e=>{if(['ArrowLeft','ArrowRight','a','d'].includes(e.key))dir=0});
 applyLanguage();draw();
 </script></body></html>
