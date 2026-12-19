@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Doge Game — เกมหลบให้รอด เล่นฟรีบนมือถือ">
-<title>Doge Game v.1.0</title>
+<title>Doge Game v.1.2</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box}body{margin:0;background:#0b1220;color:#f8fafc;text-align:center}
@@ -28,6 +28,8 @@ canvas{display:block;width:100%;max-width:520px;height:auto;margin:12px auto;bac
 .game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:left}
 .game-card{background:#0e1b2e;border:1px solid #34475f;border-radius:15px;padding:14px;min-width:0}
 .game-icon{font-size:32px}.game-card h3{margin:7px 0 4px;font-size:17px}.game-card p{font-size:13px;margin:4px 0 10px}.game-card button{font-size:14px;padding:10px 12px;margin:4px 0 0}.coming{display:inline-block;background:#334155;color:#cbd5e1;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700}
+.ai-disclaimer{border-color:#496078;background:#142235}
+.ai-disclaimer h2{font-size:18px}
 @media(max-width:380px){.game-grid{grid-template-columns:1fr}}
 small{color:#94a3b8}
 .hidden{display:none!important}
@@ -36,7 +38,7 @@ small{color:#94a3b8}
 </head>
 <body><main>
 <header>
-<h1 id="brand">🐶 DOGE GAME <span class="version">v.1.0</span></h1>
+<h1 id="brand">🐶 DOGE GAME <span class="version">v.1.2</span></h1>
 <label class="lang-wrap"><span id="languageLabel">ภาษา</span>
 <select id="language" aria-label="Select language">
 <option value="th">ไทย</option><option value="en">English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option>
@@ -47,7 +49,7 @@ small{color:#94a3b8}
 <div class="home-hero">
 <div class="logo">🛡️</div>
 <h1 id="homeTitle">หลบให้รอด!</h1>
-<span class="version">GAME VERSION v.1.0</span>
+<span class="version">GAME VERSION v.1.2</span>
 <p id="homeTagline">ท้าทายตัวเอง หลบสิ่งกีดขวางให้นานที่สุด!</p>
 <button class="play" id="playNow">▶ PLAY NOW</button>
 <div><button class="outline" id="howButton">วิธีเล่น</button></div>
@@ -84,6 +86,10 @@ small{color:#94a3b8}
 </div>
 <div class="panel"><h2 id="homeAdTitle">📢 พื้นที่โฆษณา</h2><div class="ad" id="homeAdText">พื้นที่โฆษณา — จะแสดงเมื่อได้รับอนุมัติจากเครือข่ายโฆษณา</div></div>
 <div class="panel"><h2 id="howTitle">วิธีเล่น</h2><p id="howText">กด PLAY NOW เพื่อเริ่มเกม ใช้ปุ่มซ้ายและขวา หรือแตะด้านซ้ายและขวาของสนามเพื่อหลบสิ่งกีดขวาง เก็บคะแนนให้ได้มากที่สุด!</p></div>
+<div class="panel ai-disclaimer" id="aiDisclaimer">
+  <h2 id="aiTitle">🤖 คำชี้แจงเกี่ยวกับ AI</h2>
+  <p id="aiText">เกมนี้มีส่วนประกอบบางส่วนที่สร้างหรือพัฒนาโดยใช้เทคโนโลยีปัญญาประดิษฐ์ (AI)</p>
+</div>
 </section>
 
 <section id="gamePage" class="hidden">
@@ -99,15 +105,15 @@ small{color:#94a3b8}
 </div>
 <div class="panel"><h2 id="gameAdTitle">📢 พื้นที่โฆษณา</h2><div class="ad" id="gameAdText">พื้นที่โฆษณา — จะแสดงเมื่อได้รับอนุมัติจากเครือข่ายโฆษณา</div></div>
 </section>
-<footer><small id="footerText">Doge Game v.1.0 • เล่นฟรี</small></footer>
+<footer><small id="footerText">Doge Game v.1.2 • เล่นฟรี</small></footer>
 </main>
 <script>
 const translations={
-th:{language:'ภาษา',home:'⌂ Home',homeTitle:'หลบให้รอด!',tagline:'ท้าทายตัวเอง หลบสิ่งกีดขวางให้นานที่สุด!',play:'▶ PLAY NOW',how:'วิธีเล่น',feature1:'เล่นบนมือถือ',feature2:'รองรับ 5 ภาษา',howTitle:'วิธีเล่น',howText:'กด PLAY NOW เพื่อเริ่มเกม ใช้ปุ่มซ้ายและขวา หรือแตะด้านซ้ายและขวาของสนามเพื่อหลบสิ่งกีดขวาง เก็บคะแนนให้ได้มากที่สุด!',adTitle:'📢 พื้นที่โฆษณา',adText:'พื้นที่โฆษณา — จะแสดงเมื่อได้รับอนุมัติจากเครือข่ายโฆษณา',score:'คะแนน',best:'สถิติสูงสุด',start:'เริ่มเล่น',left:'◀ ซ้าย',right:'ขวา ▶',hint:'แตะด้านซ้ายหรือขวาของเกมเพื่อเคลื่อนที่',over:'จบเกม!',finalScore:'คะแนน',gamesTitle:'🎮 เกมทั้งหมด',gamesIntro:'เลือกเกมที่ต้องการเล่น หรือกลับมาเช็กเกมใหม่ในอนาคต',dodgeTitle:'หลบให้รอด!',dodgeDesc:'หลบสิ่งกีดขวางและทำคะแนนให้สูงที่สุด',dodgePlay:'▶ เล่นเกม',puzzleTitle:'เกมจับคู่',puzzleDesc:'ฝึกความจำด้วยเกมจับคู่ภาพ',runnerTitle:'เกมวิ่งผจญภัย',runnerDesc:'วิ่งเก็บเหรียญและหลบอุปสรรค',targetTitle:'เกมเล็งเป้า',targetDesc:'ทดสอบความแม่นยำและปฏิกิริยา',coming:'เร็ว ๆ นี้',footer:'Doge Game v.1.0 • เล่นฟรี'},
-en:{language:'Language',home:'⌂ Home',homeTitle:'Dodge to Survive!',tagline:'Challenge yourself. Dodge obstacles for as long as you can!',play:'▶ PLAY NOW',how:'How to Play',feature1:'Mobile Friendly',feature2:'5 Languages',howTitle:'How to Play',howText:'Press PLAY NOW to start. Use the left and right buttons, or tap either side of the game area to dodge obstacles. Get the highest score!',adTitle:'📢 Advertisement',adText:'Ad space — ads appear after approval by an ad network.',score:'Score',best:'Best',start:'Play Again',left:'◀ Left',right:'Right ▶',hint:'Tap the left or right side of the game to move',over:'Game Over!',finalScore:'Score',gamesTitle:'🎮 All Games',gamesIntro:'Choose a game or check back for new games in the future',dodgeTitle:'Dodge to Survive!',dodgeDesc:'Dodge obstacles and get the highest score',dodgePlay:'▶ Play Game',puzzleTitle:'Memory Match',puzzleDesc:'Train your memory by matching pictures',runnerTitle:'Adventure Runner',runnerDesc:'Collect coins and avoid obstacles',targetTitle:'Target Challenge',targetDesc:'Test your accuracy and reaction time',coming:'Coming Soon',footer:'Doge Game v.1.0 • Free to play'},
-zh:{language:'语言',home:'⌂ 首页',homeTitle:'躲避挑战！',tagline:'挑战自己，尽可能长时间躲避障碍物！',play:'▶ 开始游戏',how:'玩法说明',feature1:'支持手机',feature2:'支持五种语言',howTitle:'玩法说明',howText:'点击开始游戏。使用左右按钮，或点击游戏区域的左右两侧来躲避障碍物，争取获得更高分数！',adTitle:'📢 广告区域',adText:'广告区域 — 获得广告平台批准后显示。',score:'分数',best:'最高分',start:'再玩一次',left:'◀ 左',right:'右 ▶',hint:'点击游戏左侧或右侧移动',over:'游戏结束！',finalScore:'分数',gamesTitle:'🎮 全部游戏',gamesIntro:'选择游戏，或稍后回来查看新游戏',dodgeTitle:'躲避挑战！',dodgeDesc:'躲避障碍物，争取获得最高分',dodgePlay:'▶ 开始游戏',puzzleTitle:'记忆配对',puzzleDesc:'通过图片配对锻炼记忆力',runnerTitle:'冒险跑酷',runnerDesc:'收集金币并躲避障碍',targetTitle:'瞄准挑战',targetDesc:'测试准确度和反应速度',coming:'即将推出',footer:'Doge Game v.1.0 • 免费游戏'},
-ja:{language:'言語',home:'⌂ ホーム',homeTitle:'よけて生き残れ！',tagline:'障害物をできるだけ長くよけて記録に挑戦！',play:'▶ プレイ',how:'遊び方',feature1:'スマホ対応',feature2:'5言語対応',howTitle:'遊び方',howText:'プレイを押して開始。左右のボタン、またはゲーム画面の左右をタップして障害物をよけ、最高スコアを目指そう！',adTitle:'📢 広告スペース',adText:'広告スペース — 広告ネットワークの承認後に表示されます。',score:'スコア',best:'最高記録',start:'もう一度プレイ',left:'◀ 左',right:'右 ▶',hint:'画面の左右をタップして移動',over:'ゲームオーバー！',finalScore:'スコア',gamesTitle:'🎮 すべてのゲーム',gamesIntro:'ゲームを選ぶか、新しいゲームを後でチェックしてください',dodgeTitle:'よけて生き残れ！',dodgeDesc:'障害物をよけて最高スコアを目指そう',dodgePlay:'▶ プレイ',puzzleTitle:'記憶力マッチ',puzzleDesc:'絵合わせで記憶力を鍛えよう',runnerTitle:'アドベンチャーランナー',runnerDesc:'コインを集めて障害物をよけよう',targetTitle:'ターゲットチャレンジ',targetDesc:'正確さと反応速度に挑戦',coming:'近日公開',footer:'Doge Game v.1.0 • 無料ゲーム'},
-ko:{language:'언어',home:'⌂ 홈',homeTitle:'살아남기!',tagline:'장애물을 최대한 오래 피하고 기록에 도전하세요!',play:'▶ 게임 시작',how:'게임 방법',feature1:'모바일 지원',feature2:'5개 언어 지원',howTitle:'게임 방법',howText:'게임 시작을 누르세요. 좌우 버튼을 사용하거나 게임 화면의 왼쪽과 오른쪽을 터치해 장애물을 피하고 최고 점수에 도전하세요!',adTitle:'📢 광고 영역',adText:'광고 영역 — 광고 네트워크 승인 후 표시됩니다.',score:'점수',best:'최고 기록',start:'다시 하기',left:'◀ 왼쪽',right:'오른쪽 ▶',hint:'화면의 왼쪽 또는 오른쪽을 터치해 이동하세요',over:'게임 종료!',finalScore:'점수',gamesTitle:'🎮 전체 게임',gamesIntro:'게임을 선택하거나 나중에 새 게임을 확인하세요',dodgeTitle:'살아남기!',dodgeDesc:'장애물을 피하고 최고 점수에 도전하세요',dodgePlay:'▶ 게임 시작',puzzleTitle:'기억력 짝맞추기',puzzleDesc:'그림을 맞추며 기억력을 훈련하세요',runnerTitle:'어드벤처 러너',runnerDesc:'코인을 모으고 장애물을 피하세요',targetTitle:'타깃 챌린지',targetDesc:'정확도와 반응 속도를 시험하세요',coming:'출시 예정',footer:'Doge Game v.1.0 • 무료 게임'}
+th:{language:'ภาษา',home:'⌂ Home',homeTitle:'หลบให้รอด!',tagline:'ท้าทายตัวเอง หลบสิ่งกีดขวางให้นานที่สุด!',play:'▶ PLAY NOW',how:'วิธีเล่น',feature1:'เล่นบนมือถือ',feature2:'รองรับ 5 ภาษา',howTitle:'วิธีเล่น',howText:'กด PLAY NOW เพื่อเริ่มเกม ใช้ปุ่มซ้ายและขวา หรือแตะด้านซ้ายและขวาของสนามเพื่อหลบสิ่งกีดขวาง เก็บคะแนนให้ได้มากที่สุด!',aiTitle:'🤖 คำชี้แจงเกี่ยวกับ AI',aiText:'เกมนี้มีส่วนประกอบบางส่วนที่สร้างหรือพัฒนาโดยใช้เทคโนโลยีปัญญาประดิษฐ์ (AI)',adTitle:'📢 พื้นที่โฆษณา',adText:'พื้นที่โฆษณา — จะแสดงเมื่อได้รับอนุมัติจากเครือข่ายโฆษณา',score:'คะแนน',best:'สถิติสูงสุด',start:'เริ่มเล่น',left:'◀ ซ้าย',right:'ขวา ▶',hint:'แตะด้านซ้ายหรือขวาของเกมเพื่อเคลื่อนที่',over:'จบเกม!',finalScore:'คะแนน',gamesTitle:'🎮 เกมทั้งหมด',gamesIntro:'เลือกเกมที่ต้องการเล่น หรือกลับมาเช็กเกมใหม่ในอนาคต',dodgeTitle:'หลบให้รอด!',dodgeDesc:'หลบสิ่งกีดขวางและทำคะแนนให้สูงที่สุด',dodgePlay:'▶ เล่นเกม',puzzleTitle:'เกมจับคู่',puzzleDesc:'ฝึกความจำด้วยเกมจับคู่ภาพ',runnerTitle:'เกมวิ่งผจญภัย',runnerDesc:'วิ่งเก็บเหรียญและหลบอุปสรรค',targetTitle:'เกมเล็งเป้า',targetDesc:'ทดสอบความแม่นยำและปฏิกิริยา',coming:'เร็ว ๆ นี้',footer:'Doge Game v.1.2 • เล่นฟรี'},
+en:{language:'Language',home:'⌂ Home',homeTitle:'Dodge to Survive!',tagline:'Challenge yourself. Dodge obstacles for as long as you can!',play:'▶ PLAY NOW',how:'How to Play',feature1:'Mobile Friendly',feature2:'5 Languages',howTitle:'How to Play',howText:'Press PLAY NOW to start. Use the left and right buttons, or tap either side of the game area to dodge obstacles. Get the highest score!',aiTitle:'🤖 AI Disclaimer',aiText:'Some components of this game were created or developed using Artificial Intelligence (AI) technology.',adTitle:'📢 Advertisement',adText:'Ad space — ads appear after approval by an ad network.',score:'Score',best:'Best',start:'Play Again',left:'◀ Left',right:'Right ▶',hint:'Tap the left or right side of the game to move',over:'Game Over!',finalScore:'Score',gamesTitle:'🎮 All Games',gamesIntro:'Choose a game or check back for new games in the future',dodgeTitle:'Dodge to Survive!',dodgeDesc:'Dodge obstacles and get the highest score',dodgePlay:'▶ Play Game',puzzleTitle:'Memory Match',puzzleDesc:'Train your memory by matching pictures',runnerTitle:'Adventure Runner',runnerDesc:'Collect coins and avoid obstacles',targetTitle:'Target Challenge',targetDesc:'Test your accuracy and reaction time',coming:'Coming Soon',footer:'Doge Game v.1.2 • Free to play'},
+zh:{language:'语言',home:'⌂ 首页',homeTitle:'躲避挑战！',tagline:'挑战自己，尽可能长时间躲避障碍物！',play:'▶ 开始游戏',how:'玩法说明',feature1:'支持手机',feature2:'支持五种语言',howTitle:'玩法说明',howText:'点击开始游戏。使用左右按钮，或点击游戏区域的左右两侧来躲避障碍物，争取获得更高分数！',aiTitle:'🤖 AI 声明',aiText:'本游戏的部分组件使用人工智能（AI）技术创建或开发。',adTitle:'📢 广告区域',adText:'广告区域 — 获得广告平台批准后显示。',score:'分数',best:'最高分',start:'再玩一次',left:'◀ 左',right:'右 ▶',hint:'点击游戏左侧或右侧移动',over:'游戏结束！',finalScore:'分数',gamesTitle:'🎮 全部游戏',gamesIntro:'选择游戏，或稍后回来查看新游戏',dodgeTitle:'躲避挑战！',dodgeDesc:'躲避障碍物，争取获得最高分',dodgePlay:'▶ 开始游戏',puzzleTitle:'记忆配对',puzzleDesc:'通过图片配对锻炼记忆力',runnerTitle:'冒险跑酷',runnerDesc:'收集金币并躲避障碍',targetTitle:'瞄准挑战',targetDesc:'测试准确度和反应速度',coming:'即将推出',footer:'Doge Game v.1.2 • 免费游戏'},
+ja:{language:'言語',home:'⌂ ホーム',homeTitle:'よけて生き残れ！',tagline:'障害物をできるだけ長くよけて記録に挑戦！',play:'▶ プレイ',how:'遊び方',feature1:'スマホ対応',feature2:'5言語対応',howTitle:'遊び方',howText:'プレイを押して開始。左右のボタン、またはゲーム画面の左右をタップして障害物をよけ、最高スコアを目指そう！',aiTitle:'🤖 AIに関するお知らせ',aiText:'このゲームの一部のコンポーネントは、人工知能（AI）技術を使用して作成または開発されています。',adTitle:'📢 広告スペース',adText:'広告スペース — 広告ネットワークの承認後に表示されます。',score:'スコア',best:'最高記録',start:'もう一度プレイ',left:'◀ 左',right:'右 ▶',hint:'画面の左右をタップして移動',over:'ゲームオーバー！',finalScore:'スコア',gamesTitle:'🎮 すべてのゲーム',gamesIntro:'ゲームを選ぶか、新しいゲームを後でチェックしてください',dodgeTitle:'よけて生き残れ！',dodgeDesc:'障害物をよけて最高スコアを目指そう',dodgePlay:'▶ プレイ',puzzleTitle:'記憶力マッチ',puzzleDesc:'絵合わせで記憶力を鍛えよう',runnerTitle:'アドベンチャーランナー',runnerDesc:'コインを集めて障害物をよけよう',targetTitle:'ターゲットチャレンジ',targetDesc:'正確さと反応速度に挑戦',coming:'近日公開',footer:'Doge Game v.1.2 • 無料ゲーム'},
+ko:{language:'언어',home:'⌂ 홈',homeTitle:'살아남기!',tagline:'장애물을 최대한 오래 피하고 기록에 도전하세요!',play:'▶ 게임 시작',how:'게임 방법',feature1:'모바일 지원',feature2:'5개 언어 지원',howTitle:'게임 방법',howText:'게임 시작을 누르세요. 좌우 버튼을 사용하거나 게임 화면의 왼쪽과 오른쪽을 터치해 장애물을 피하고 최고 점수에 도전하세요!',aiTitle:'🤖 AI 관련 안내',aiText:'이 게임의 일부 구성 요소는 인공지능(AI) 기술을 사용하여 제작 또는 개발되었습니다.',adTitle:'📢 광고 영역',adText:'광고 영역 — 광고 네트워크 승인 후 표시됩니다.',score:'점수',best:'최고 기록',start:'다시 하기',left:'◀ 왼쪽',right:'오른쪽 ▶',hint:'화면의 왼쪽 또는 오른쪽을 터치해 이동하세요',over:'게임 종료!',finalScore:'점수',gamesTitle:'🎮 전체 게임',gamesIntro:'게임을 선택하거나 나중에 새 게임을 확인하세요',dodgeTitle:'살아남기!',dodgeDesc:'장애물을 피하고 최고 점수에 도전하세요',dodgePlay:'▶ 게임 시작',puzzleTitle:'기억력 짝맞추기',puzzleDesc:'그림을 맞추며 기억력을 훈련하세요',runnerTitle:'어드벤처 러너',runnerDesc:'코인을 모으고 장애물을 피하세요',targetTitle:'타깃 챌린지',targetDesc:'정확도와 반응 속도를 시험하세요',coming:'출시 예정',footer:'Doge Game v.1.2 • 무료 게임'}
 };
 const $=id=>document.getElementById(id);
 let lang=localStorage.getItem('dodgeLanguage')||'th';
@@ -117,6 +123,7 @@ function applyLanguage(){
  $('languageLabel').textContent=x.language;$('homeTitle').textContent=x.homeTitle;$('homeTagline').textContent=x.tagline;
  $('playNow').textContent=x.play;$('howButton').textContent=x.how;$('feature1').textContent=x.feature1;$('feature2').textContent=x.feature2;
  $('howTitle').textContent=x.howTitle;$('howText').textContent=x.howText;
+ $('aiTitle').textContent=x.aiTitle;$('aiText').textContent=x.aiText;
  $('gamesTitle').textContent=x.gamesTitle;$('gamesIntro').textContent=x.gamesIntro;
  $('dodgeTitle').textContent=x.dodgeTitle;$('dodgeDesc').textContent=x.dodgeDesc;$('dodgePlay').textContent=x.dodgePlay;
  $('puzzleTitle').textContent=x.puzzleTitle;$('puzzleDesc').textContent=x.puzzleDesc;$('puzzleStatus').textContent=x.coming;
@@ -125,7 +132,7 @@ function applyLanguage(){
  $('homeAdTitle').textContent=x.adTitle;$('gameAdTitle').textContent=x.adTitle;$('homeAdText').textContent=x.adText;$('gameAdText').textContent=x.adText;
  $('homeButton').textContent=x.home;$('scoreLabel').textContent=x.score;$('bestLabel').textContent=x.best;$('start').textContent=x.start;
  $('left').textContent=x.left;$('right').textContent=x.right;$('hint').textContent=x.hint;$('footerText').textContent=x.footer;
- document.title='Doge Game v.1.0';
+ document.title='Doge Game v.1.2';
 }
 $('language').value=lang;
 $('language').addEventListener('change',e=>{lang=e.target.value;localStorage.setItem('dodgeLanguage',lang);applyLanguage()});
